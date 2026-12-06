@@ -40,7 +40,10 @@ def _run_migrations() -> None:
 async def lifespan(app: FastAPI):
     configure_logging()
     logger.info("Starting %s v%s (%s)", settings.APP_NAME, settings.APP_VERSION, settings.APP_ENV)
-    _run_migrations()
+    if settings.database_configured:
+        _run_migrations()
+    else:
+        logger.info("Skipping Alembic migrations: DATABASE_URL is not configured")
     status = check_database()
     if status["status"] == "ok":
         logger.info("Database reachable (%s ms)", status["latency_ms"])

@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { cn } from "@/lib/utils";
 import { TabBar } from "@/components/ui/tabs";
 import StrategyList from "@/components/strategy/StrategyList";
 import StrategyBuilder from "@/components/strategy/StrategyBuilder";

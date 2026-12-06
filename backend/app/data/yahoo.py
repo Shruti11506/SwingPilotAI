@@ -29,6 +29,16 @@ def _require_yfinance():
         raise DataUnavailable(
             "The 'yfinance' package is not installed. Run: pip install -r requirements.txt"
         ) from exc
+    if hasattr(yf, "set_tz_cache_location"):
+        try:
+            import tempfile
+            from pathlib import Path
+
+            cache_dir = Path(tempfile.gettempdir()) / "yfinance"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            yf.set_tz_cache_location(str(cache_dir))
+        except Exception:  # noqa: BLE001
+            pass
     return yf
 
 

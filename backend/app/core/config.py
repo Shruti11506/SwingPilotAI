@@ -5,6 +5,7 @@ file).  Nothing secret is ever hardcoded here -- see .env.example for the list
 of keys the application understands.
 """
 
+import os
 from functools import lru_cache
 from typing import List, Optional
 
@@ -88,6 +89,18 @@ class Settings(BaseSettings):
             raise ValueError(f"AI_PROVIDER must be one of {sorted(allowed)}, got {v!r}")
         return v
 
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def _normalize_database_url(cls, v: Optional[str]) -> Optional[str]:
+        if not v:
+            return v
+        url = v.strip()
+        if url.startswith("postgres://"):
+            return "postgresql+psycopg://" + url[len("postgres://") :]
+        if url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
     @field_validator("DEFAULT_RISK_PER_TRADE_PCT")
     @classmethod
     def _validate_risk(cls, v: float) -> float:
@@ -97,7 +110,14 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins = [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = os.environ.get(env_key, "").strip()
+            if host:
+                origin = host if host.startswith("http") else f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+        return origins
 
     @property
     def news_rss_feeds(self) -> List[str]:
