@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     DB_CONNECT_TIMEOUT: int = 5
     DB_ECHO: bool = False
 
+    # --- Auth (Phase 12) ----------------------------------------------------
+    # SECRET_KEY signs JWT tokens. Must be overridden in production via env var.
+    # Generate a strong key with: python -c "import secrets; print(secrets.token_hex(32))"
+    SECRET_KEY: str = "change-me-in-production-use-a-long-random-string"
+    JWT_ACCESS_TOKEN_EXPIRE_HOURS: int = 72
+
     # --- Research data providers (Phase 5) ----------------------------------
     #: Comma-separated RSS/Atom feed URLs for company news. EMPTY BY DESIGN:
     #: which feeds may be consumed is the operator's decision, so SwingPilot

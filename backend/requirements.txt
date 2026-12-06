@@ -19,6 +19,12 @@ alembic>=1.14
 psycopg[binary]>=3.2
 python-dotenv>=1.0
 
+# --- Auth (Phase 12) -------------------------------------------------------
+passlib[bcrypt]>=1.7.4
+PyJWT>=2.8
+# email-validator is required by pydantic's EmailStr field
+email-validator>=2.1
+
 # --- Development / tests ---------------------------------------------------
 pytest>=8.3
 httpx>=0.28

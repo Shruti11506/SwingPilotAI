@@ -1,6 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import agent as agent_ep
+from app.api.v1.endpoints import auth as auth_ep
 from app.api.v1.endpoints import (
     decision,
     fundamentals,
@@ -34,3 +35,4 @@ api_router.include_router(strategy_lab.router)
 from app.api.v1.endpoints import journal as journal_ep
 api_router.include_router(journal_ep.router)
 api_router.include_router(agent_ep.router, prefix="/agent", tags=["agent"])
+api_router.include_router(auth_ep.router, prefix="/auth", tags=["auth"])

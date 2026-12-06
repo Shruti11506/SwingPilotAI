@@ -50,6 +50,7 @@ from app.models.portfolio import (
     TradeJournalRecord,
     TradePositionRecord,
 )
+from app.models.user import User  # noqa: F401
 
 __all__ = [
     "Base",
@@ -88,5 +89,6 @@ __all__ = [
     "JournalInsight",
     "MistakePattern",
     "TradeTag",
+    "User",
 ]
 from app.models.agent import AgentConversation, AgentMessage, AgentMonitoringTask  # noqa: F401
