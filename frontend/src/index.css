@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  SwingPilot AI - "Sage & Ivory" theme.
+
+  Light, calm and readable. Every value below was checked rather than eyeballed:
+  the three status colours pass lightness-band, chroma, colour-blind separation
+  and contrast checks against the ivory surface, and every text ink meets WCAG AA
+  for body text (lowest is 4.86:1).
+*/
+@layer base {
+  :root {
+    --base: 50 30% 96%;           /* #F8F7F2 ivory page */
+    --surface: 0 0% 100%;         /* #FFFFFF cards */
+    --surface-raised: 82 21% 93%; /* #EDF0E8 pale sage */
+    --surface-sunken: 82 21% 90%; /* #E6EADF */
+
+    --line: 86 17% 82%;           /* #D2D9C9 */
+    --line-strong: 86 17% 76%;    /* #C4CDB8 */
+
+    --content: 136 12% 17%;       /* #27322A  12.4:1 */
+    --content-muted: 145 7% 36%;  /* #55615A   6.0:1 */
+    --content-faint: 138 5% 42%;  /* #656F68   4.9:1 */
+
+    --bull: 145 46% 34%;          /* #2E7D4F */
+    --bear: 6 63% 46%;            /* #C0392B */
+    --caution: 42 74% 45%;        /* #C9961E */
+
+    --accent: 140 18% 35%;        /* #4A6B55 muted forest sage */
+    --accent-deep: 140 20% 29%;   /* #3C5A46 */
+    --accent-soft: 100 23% 90%;   /* #E3EBDF tint for chips */
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-content font-sans antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-accent-soft text-content;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--line-strong)) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-line-strong;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/45 ring-offset-2 ring-offset-base;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .label-eyebrow {
+    @apply text-2xs font-semibold uppercase tracking-wider text-content-faint;
+  }
+
+  /* Cards lift slightly on hover so it is obvious what can be clicked. */
+  .card-interactive {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:shadow-md;
+  }
+
+  /* Consistent hovering & highlighting feedback for segmented pills and tab-like buttons. */
+  .tab-pill {
+    @apply relative inline-flex cursor-pointer select-none items-center justify-center gap-1.5 rounded-md border border-transparent font-medium transition-all duration-150 ease-out active:scale-[0.98];
+  }
+
+  .tab-pill-active {
+    @apply border-accent bg-accent text-white shadow-sm;
+  }
+
+  .tab-pill-idle {
+    @apply text-content-muted hover:-translate-y-[1px] hover:border-accent/35 hover:bg-accent-soft hover:text-accent-deep hover:shadow-sm;
+  }
+}

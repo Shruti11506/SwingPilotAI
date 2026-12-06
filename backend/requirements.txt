@@ -1,0 +1,30 @@
+# Minimum versions, not exact pins.
+#
+# Why floors instead of ==: this project runs on Python 3.14, which is newer
+# than any exact pin written before it. pip resolves each floor to the newest
+# release that ships a wheel for the running interpreter, so there is nothing
+# to compile locally. SETUP.cmd writes the versions that actually resolved to
+# requirements.lock.txt, which is the reproducible record.
+
+# --- Runtime ---------------------------------------------------------------
+fastapi>=0.115
+# Plain uvicorn, not uvicorn[standard]: the extras (httptools, watchfiles)
+# are compiled, and one missing wheel fails the whole install. --reload works
+# either way.
+uvicorn>=0.34
+pydantic>=2.10
+pydantic-settings>=2.7
+SQLAlchemy>=2.0.36
+alembic>=1.14
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+
+# --- Development / tests ---------------------------------------------------
+pytest>=8.3
+httpx>=0.28
+
+# --- Market data (Phase 2) -------------------------------------------------
+# yfinance pulls pandas and numpy transitively. pandas is used ONLY inside
+# app/data/yahoo.py; every analytical engine is pure Python, which is what lets
+# the engines be unit-tested without network or heavy dependencies.
+yfinance>=0.2.50

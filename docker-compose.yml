@@ -1,0 +1,34 @@
+# Optional: a local PostgreSQL instance for development.
+# Free and self-contained -- nothing is purchased or deployed anywhere.
+#
+#   docker compose up -d db
+#   # then set in backend/.env:
+#   # DATABASE_URL=postgresql+psycopg://swingpilot:swingpilot@localhost:5432/swingpilot
+#
+# If you would rather install PostgreSQL natively, skip this file entirely.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: swingpilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: swingpilot
+      POSTGRES_PASSWORD: swingpilot
+      POSTGRES_DB: swingpilot
+    ports:
+      # 5433 on the host, not 5432: a native PostgreSQL 19 install on this machine
+      # already owns 5432, and binding it twice fails with "port is already
+      # allocated". Inside the container Postgres still listens on 5432.
+      # Override with DB_HOST_PORT if 5433 is taken too, and match it in backend/.env.
+      - '${DB_HOST_PORT:-5433}:5432'
+    volumes:
+      - swingpilot_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U swingpilot -d swingpilot']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  swingpilot_pgdata:
