@@ -11,7 +11,7 @@ services:
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.11
@@ -23,3 +23,5 @@ services:
         generateValue: true
       - key: APP_ENV
         value: production
+      - key: CORS_ORIGINS
+        value: https://swing-pilot-ai.vercel.app,https://swing-pilot-ai-shruti-eae4.vercel.app,http://localhost:5173,http://127.0.0.1:5173
