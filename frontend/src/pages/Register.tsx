@@ -47,82 +47,103 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-950">
-      <div className="w-full max-w-sm space-y-6 p-8 bg-gray-900 rounded-2xl shadow-xl">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-white">SwingPilot AI</h1>
-          <p className="mt-1 text-sm text-gray-400">Create your account</p>
+    <div className="min-h-screen flex items-center justify-center bg-base">
+      <div className="w-full max-w-sm">
+        {/* Logo / wordmark */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="text-2xl font-bold text-content tracking-tight">SwingPilot</span>
+            <span className="text-2xl font-bold text-accent tracking-tight">AI</span>
+          </div>
+          <p className="text-sm text-content-muted">Scan smarter. Validate setups. Control risk.</p>
         </div>
 
-        {error && (
-          <div className="rounded-lg bg-red-900/40 border border-red-700 px-4 py-3 text-sm text-red-300">
-            {error}
-          </div>
-        )}
+        {/* Card */}
+        <div className="bg-surface border border-line rounded-lg shadow p-8 space-y-5">
+          <h1 className="text-lg font-semibold text-content">Create your account</h1>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Full name (optional)</label>
-            <input
-              type="text"
-              value={fullName}
-              onChange={e => setFullName(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="Jane Doe"
-              autoComplete="name"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Email</label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="you@example.com"
-              autoComplete="email"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="At least 8 characters"
-              autoComplete="new-password"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">Confirm password</label>
-            <input
-              type="password"
-              required
-              value={confirm}
-              onChange={e => setConfirm(e.target.value)}
-              className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="••••••••"
-              autoComplete="new-password"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 py-2 px-4 text-white font-semibold transition-colors"
-          >
-            {loading ? 'Creating account…' : 'Create account'}
-          </button>
-        </form>
+          {error && (
+            <div className="rounded border border-bear/30 bg-bear/5 px-4 py-3 text-sm text-bear">
+              {error}
+            </div>
+          )}
 
-        <p className="text-center text-sm text-gray-400">
-          Already have an account?{' '}
-          <Link to="/login" className="text-blue-400 hover:underline">
-            Sign in
-          </Link>
-        </p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-content-muted mb-1.5">
+                Full name <span className="text-content-faint font-normal">(optional)</span>
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={e => setFullName(e.target.value)}
+                className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-sm text-content placeholder-content-faint focus:outline-none focus:ring-2 focus:ring-accent/45 focus:ring-offset-2 focus:ring-offset-surface"
+                placeholder="Jane Doe"
+                autoComplete="name"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-content-muted mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-sm text-content placeholder-content-faint focus:outline-none focus:ring-2 focus:ring-accent/45 focus:ring-offset-2 focus:ring-offset-surface"
+                placeholder="you@example.com"
+                autoComplete="email"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-content-muted mb-1.5">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-sm text-content placeholder-content-faint focus:outline-none focus:ring-2 focus:ring-accent/45 focus:ring-offset-2 focus:ring-offset-surface"
+                placeholder="At least 8 characters"
+                autoComplete="new-password"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-content-muted mb-1.5">
+                Confirm password
+              </label>
+              <input
+                type="password"
+                required
+                value={confirm}
+                onChange={e => setConfirm(e.target.value)}
+                className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-sm text-content placeholder-content-faint focus:outline-none focus:ring-2 focus:ring-accent/45 focus:ring-offset-2 focus:ring-offset-surface"
+                placeholder="••••••••"
+                autoComplete="new-password"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded bg-accent hover:bg-accent-deep disabled:opacity-50 py-2 px-4 text-sm font-semibold text-white transition-colors duration-150"
+            >
+              {loading ? 'Creating account…' : 'Create account'}
+            </button>
+          </form>
+
+          <p className="text-center text-sm text-content-faint">
+            Already have an account?{' '}
+            <Link to="/login" className="text-accent hover:text-accent-deep font-medium hover:underline">
+              Sign in
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   )
