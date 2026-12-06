@@ -1,0 +1,25 @@
+databases:
+  - name: swingpilotai-db
+    plan: free
+    databaseName: swingpilot
+    user: swingpilot
+
+services:
+  - type: web
+    name: swingpilotai
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATABASE_URL
+        fromDatabase:
+          name: swingpilotai-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
